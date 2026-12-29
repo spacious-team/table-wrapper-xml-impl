@@ -5,17 +5,20 @@ https://github.com/spacious-team/table-wrapper-xml-impl/actions/workflows/unit-t
 [![Coverage](https://img.shields.io/codecov/c/github/spacious-team/table-wrapper-xml-impl/develop?label=Coverage&style=flat-square&token=AWW0J6C1EI)](
 https://codecov.io/gh/spacious-team/table-wrapper-xml-impl)
 
-### Назначение
-Предоставляет реализацию `Table Wrapper API` для удобного доступа к табличным данным, сохраненным в файлах формата
-Microsoft Office Excel 2003 [SpreadsheetML](https://en.wikipedia.org/wiki/SpreadsheetML) (xml).
+### Overview
 
-Если не используется [Spring Boot Starter](https://github.com/spacious-team/table-wrapper-spring-boot-starter),
-то сначала в реестр доступных фабрик нужно зарегистрировать фабрику xml таблиц:
+This library implements the Table Wrapper API for reading tables in Microsoft Office Excel 2003
+[SpreadsheetML](https://en.wikipedia.org/wiki/SpreadsheetML) files (`.xml`).
+
+If you use the [Spring Boot Starter](https://github.com/spacious-team/table-wrapper-spring-boot-starter),
+you can skip the registration step. Otherwise, register the XML table factory before reading any tables.
+
 ```java
 TableFactoryRegistry.add(new XmlTableFactory());
 ```
 
-Пример создания таблиц с первого листа файла `1.xml`
+The following example creates tables from the first worksheet in `1.xml`.
+
 ```java
 ExcelReader reader = new ExcelReader();
 Workbook book = reader.getWorkbook(Files.newInputStream(Path.of("1.xml")));
@@ -25,13 +28,15 @@ Table table1 = reportPage.createTable("Table 1 description", ...);
 ...
 Table tableN = reportPage.createTable("Table N description", ...);
 ```
-Объекты `table`...`tableN` используются для удобного доступа к строкам и к значениям ячеек.
 
-Больше подробностей в документации [Table Wrapper API](https://github.com/spacious-team/table-wrapper-api).
+Use the resulting `Table` objects (`table1` through `tableN`) to access rows and read cell values.
+See the [Table Wrapper API documentation](https://github.com/spacious-team/table-wrapper-api) for more details.
 
-### Как использовать в своем проекте
-Необходимо подключить репозиторий open source библиотек github [jitpack](https://jitpack.io/#spacious-team/table-wrapper-xml-impl),
-например для Apache Maven проекта
+### Adding the library to your project
+
+This library is available through [JitPack](https://jitpack.io/#spacious-team/table-wrapper-xml-impl).
+For Apache Maven, add the JitPack repository to your `pom.xml`.
+
 ```xml
 <repositories>
     <repository>
@@ -48,7 +53,9 @@ Table tableN = reportPage.createTable("Table N description", ...);
     </repository>
 </repositories>
 ```
-и добавить зависимость
+
+Then add the library to the `<dependencies>` section.
+
 ```xml
 <dependency>
     <groupId>com.github.spacious-team</groupId>
@@ -56,7 +63,9 @@ Table tableN = reportPage.createTable("Table N description", ...);
     <version>master-SNAPSHOT</version>
 </dependency>
 ```
-В качестве версии можно использовать:
-- версию [релиза](https://github.com/spacious-team/table-wrapper-xml-impl/releases) на github;
-- паттерн `<branch>-SNAPSHOT` для сборки зависимости с последнего коммита выбранной ветки;
-- короткий 10-ти значный номер коммита для сборки зависимости с указанного коммита.
+
+Choose a value for `<version>` according to the build you need.
+
+- For a published release, use a version from [GitHub Releases](https://github.com/spacious-team/table-wrapper-xml-impl/releases).
+- For the latest commit on a branch, use `<branch>-SNAPSHOT`, such as `master-SNAPSHOT` in the example above.
+- For a specific commit, use the first 10 characters of its commit hash.
